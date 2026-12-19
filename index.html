@@ -1,5 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#489bd3"><meta name="description" content="Consulta de horários da EE Caetano de Campos. Preparando 2027."><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>EECC | Horários 2027</title><style>/* =====================================================
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#489bd3">
+   <meta name="description" content="Consulta de horários da EE Caetano de Campos. Preparando 2027.">
+   <link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+   <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+   <title>EECC | Horários 2027</title><style>
+/* =====================================================
    EE CAETANO DE CAMPOS
    SISTEMA DE CONSULTA DE HORÁRIOS - 2027
    IDENTIDADE VISUAL INSPIRADA NA SED
@@ -325,8 +330,78 @@ footer {
     transition: none;
   }
 }
+/* CRONOGRAMA DE ATRIBUIÇÃO 2027 */
+
+.cronograma {
+  margin: 24px auto 0;
+  max-width: 650px;
+  text-align: left;
+}
+
+.cronograma h3 {
+  font-size: 18px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.cronograma-subtitulo {
+  font-size: 13px;
+  text-align: center;
+  margin-bottom: 18px !important;
+}
+
+.atribuicao-item {
+  background: rgba(255,255,255,0.13);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 9px;
+  padding: 13px 15px;
+  margin-bottom: 9px;
+  transition: background 0.3s ease;
+}
+
+.atribuicao-item.em-andamento {
+  background: rgba(255,255,255,0.27);
+  border-left: 5px solid #ffbd00;
+}
+
+.atribuicao-item.concluido {
+  opacity: 0.65;
+}
+
+.atribuicao-data {
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.atribuicao-descricao {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.atribuicao-status {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 4px 9px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.2);
+}
+
+.em-andamento .atribuicao-status {
+  background: #ffbd00;
+  color: #333;
+}
+
+@media (max-width: 480px) {
+  .atribuicao-item {
+    padding: 11px;
+  }
+}
 </style>
-</head><body><div class="top">
+</head><body>
+   <div class="top">
   <a href="https://www.educacao.sp.gov.br/educacao"
      target="_blank"
      rel="noopener noreferrer"
@@ -345,7 +420,430 @@ footer {
      title="Acessar a Intranet Espaço do Servidor">
     Intranet Espaço do Servidor
   </a>
-</div><div class="title">Sistema de Consulta de Horários</div><div class="school">Escola Estadual Caetano de Campos • Identidade visual inspirada na SED</div></header><main><section class="hero"><span class="pill">ANO LETIVO 2027</span><h1>Estamos em construção!</h1><p>O ano letivo de <strong>2026 foi encerrado</strong>. Estamos preparando o sistema de consulta de horários para 2027.</p><div class="gears" aria-hidden="true"><span class="gear a">⚙</span><span class="gear b">⚙</span></div><div class="status" id="status">Organizando os novos horários...</div><div class="bar" aria-label="Animação ilustrativa de processamento"><div></div></div><button id="install" type="button">Instalar aplicativo EECC</button></section><section class="panel"><h2 id="heading">Contagem regressiva para o início das aulas</h2><div class="date">11 de fevereiro de 2027 • Horário de Brasília</div><div class="count" role="timer" aria-label="Tempo restante para o início do ano letivo"><div class="box"><div class="num" id="days">--</div><div class="unit">DIAS</div></div><div class="box"><div class="num" id="hours">--</div><div class="unit">HORAS</div></div><div class="box"><div class="num" id="minutes">--</div><div class="unit">MINUTOS</div></div><div class="box"><div class="num" id="seconds">--</div><div class="unit">SEGUNDOS</div></div></div><p class="note" id="note">Estamos atualizando o sistema de consulta de horários das turmas, professores e demais atividades escolares. Agradecemos a compreensão!</p></section></main><footer>© 2027 • Escola Estadual Caetano de Campos • EECC</footer><script>
-const target=new Date('2027-02-11T00:00:00-03:00').getTime();let timer;function update(){const d=Math.max(0,target-Date.now());const vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));if(d===0){document.getElementById('heading').textContent='O ano letivo de 2027 começou!';document.getElementById('note').textContent='Bem-vindos a 2027! A consulta de horários será disponibilizada quando a atualização estiver concluída.';clearInterval(timer)}}update();timer=setInterval(update,1000);const messages=['Organizando os novos horários...','Preparando as turmas de 2027...','Atualizando os dados escolares...','Configurando os períodos de aula...','Preparando a consulta de professores...'];let idx=0;setInterval(()=>{idx=(idx+1)%messages.length;document.getElementById('status').textContent=messages[idx]},3500);
-let deferredPrompt=null;const install=document.getElementById('install');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;install.style.display='block'});install.addEventListener('click',async()=>{if(!deferredPrompt)return;const prompt=deferredPrompt;deferredPrompt=null;install.style.display='none';await prompt.prompt()});window.addEventListener('appinstalled',()=>{install.style.display='none';deferredPrompt=null});if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error))}
-</script></body></html>
+</div><div class="title">Sistema de Consulta de Horários</div>
+   <div class="school">Escola Estadual Caetano de Campos • Identidade visual inspirada na SED</div>
+</header><main><section class="hero">
+   <span class="pill">ANO LETIVO 2027</span>
+   <h1>Estamos em construção!</h1><p>O ano letivo de <strong>2026 foi encerrado</strong>. Preparando o sistema de consulta de horários para 2027.</p>
+   <div class="gears" aria-hidden="true">
+      <span class="gear a">⚙</span>
+      <span class="gear b">⚙</span></div>
+  <div class="status" id="status">
+  Fase de atribuição e associação de carga horária
+</div>
+
+<div class="bar">
+  <div></div>
+</div>
+
+<div class="cronograma" id="cronograma">
+  <h3>Cronograma de Atribuição de Aulas 2027</h3>
+  <p class="cronograma-subtitulo">
+    Acompanhe as etapas do processo de atribuição de aulas.
+  </p>
+
+  <div id="listaAtribuicoes"></div>
+</div>
+
+   
+   <button id="install" type="button">Instalar aplicativo EECC</button></section>
+   <section class="panel"><h2 id="heading">Contagem regressiva para o início das aulas</h2>
+      <div class="date">11 de fevereiro de 2027 • Horário de Brasília</div>
+      <div class="count" role="timer" aria-label="Tempo restante para o início do ano letivo"><div class="box">
+         <div class="num" id="days">--</div>
+         <div class="unit">DIAS</div></div><div class="box">
+            <div class="num" id="hours">--</div>
+            <div class="unit">HORAS</div></div><div class="box">
+               <div class="num" id="minutes">--</div>
+               <div class="unit">MINUTOS</div></div><div class="box">
+                  <div class="num" id="seconds">--</div>
+                  <div class="unit">SEGUNDOS</div></div>
+      </div><p class="note" id="note">O sistema de consulta de horários das turmas, professores e demais atividades escolares está sendo atualizado. Agradecemos a compreensão!</p></section>
+</main><footer>© 2027 • Escola Estadual Caetano de Campos • EECC</footer>
+<script>
+/* =====================================================
+   EE CAETANO DE CAMPOS
+   SISTEMA DE CONSULTA DE HORÁRIOS - 2027
+   ===================================================== */
+
+/* =====================================================
+   1. CONTAGEM REGRESSIVA
+   Início do ano letivo: 11/02/2027
+   Horário de Brasília
+   ===================================================== */
+
+const inicioAulas = new Date(
+  "2027-02-11T00:00:00-03:00"
+).getTime();
+
+let intervaloContagem = null;
+
+function atualizarContagem() {
+  const restante = Math.max(0, inicioAulas - Date.now());
+
+  const dias = Math.floor(restante / 86400000);
+  const horas = Math.floor((restante / 3600000) % 24);
+  const minutos = Math.floor((restante / 60000) % 60);
+  const segundos = Math.floor((restante / 1000) % 60);
+
+  const valores = {
+    days: dias,
+    hours: horas,
+    minutes: minutos,
+    seconds: segundos
+  };
+
+  Object.entries(valores).forEach(([id, valor]) => {
+    const elemento = document.getElementById(id);
+
+    if (elemento) {
+      elemento.textContent = String(valor).padStart(2, "0");
+    }
+  });
+
+  if (restante === 0) {
+    const titulo = document.getElementById("heading");
+    const mensagem = document.getElementById("note");
+
+    if (titulo) {
+      titulo.textContent = "O ano letivo de 2027 começou!";
+    }
+
+    if (mensagem) {
+      mensagem.textContent =
+        "Bem-vindos ao ano letivo de 2027! " +
+        "A consulta de horários será disponibilizada " +
+        "assim que a atualização do sistema estiver concluída.";
+    }
+
+    if (intervaloContagem !== null) {
+      clearInterval(intervaloContagem);
+      intervaloContagem = null;
+    }
+  }
+}
+
+/* =====================================================
+   2. DATA ATUAL NO HORÁRIO DE BRASÍLIA
+   ===================================================== */
+
+function dataBrasilia() {
+  const partes = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Sao_Paulo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
+
+  const obter = tipo =>
+    partes.find(parte => parte.type === tipo).value;
+
+  return (
+    obter("year") + "-" +
+    obter("month") + "-" +
+    obter("day")
+  );
+}
+
+/* =====================================================
+   3. CRONOGRAMA DE ATRIBUIÇÃO DE AULAS
+   ===================================================== */
+
+const atribuicoes = [
+  {
+    inicio: "2026-12-14",
+    fim: "2026-12-23",
+    data: "14 a 23/12/2026",
+    descricao: "Atribuição Programa Ensino Integral – PEI",
+    local: "URE CENTRO-SUL"
+  },
+  {
+    inicio: "2026-12-21",
+    fim: "2026-12-23",
+    data: "21 a 23/12/2026",
+    descricao: "Educação Profissional – componentes do IFTP",
+    local: "URE CENTRO-SUL"
+  },
+  {
+    inicio: "2027-01-19",
+    fim: "2027-01-19",
+    data: "19/01/2027",
+    descricao: "Atribuição Professores Efetivos",
+    local: "Unidade Escolar"
+  },
+  {
+    inicio: "2027-01-19",
+    fim: "2027-02-05",
+    data: "19/01 a 05/02/2027",
+    descricao:
+      "Professor Tutor (EFAI, EFAF e Ensino Médio) " +
+      "e Professor Colaborativo",
+    local: "U.E. e URE CENTRO-SUL"
+  },
+  {
+    inicio: "2027-01-20",
+    fim: "2027-01-21",
+    data: "20 e 21/01/2027",
+    descricao: "Atribuição Professores Efetivos",
+    local: "URE CENTRO-SUL"
+  },
+  {
+    inicio: "2027-01-25",
+    fim: "2027-01-26",
+    data: "25 e 26/01/2027",
+    descricao: "Atribuição Professores Categoria F",
+    local: "Unidade Escolar"
+  },
+  {
+    inicio: "2027-01-27",
+    fim: "2027-01-28",
+    data: "27 e 28/01/2027",
+    descricao: "Atribuição Professores Categoria F",
+    local: "URE CENTRO-SUL"
+  },
+  {
+    inicio: null,
+    fim: null,
+    data: "Data a confirmar",
+    descricao:
+      "Atribuição Categoria O – indicados à permanência",
+    local: "Unidade Escolar"
+  },
+  {
+    inicio: "2027-01-29",
+    fim: "2027-01-29",
+    data: "29/01/2027",
+    descricao:
+      "Atribuição dos contratados sem aulas disponíveis na U.E.",
+    local: "URE CENTRO-SUL"
+  }
+];
+
+/* =====================================================
+   4. MENSAGENS DE PREPARAÇÃO DOS HORÁRIOS
+   ===================================================== */
+
+const mensagensPreparacao = [
+  "Configurando os períodos de aula",
+  "Preparando as turmas de 2027",
+  "Preparando a Grade Horária das Turmas e Professores",
+  "Consolidação dos horários escolares para 2027"
+];
+
+let indicePreparacao = 0;
+
+/* =====================================================
+   5. MENSAGEM PRINCIPAL CONFORME A DATA
+   ===================================================== */
+
+function atualizarMensagemPrincipal(hoje = dataBrasilia()) {
+  const elemento = document.getElementById("status");
+
+  if (!elemento) return;
+
+  if (hoje <= "2027-01-21") {
+    elemento.textContent =
+      "Fase de atribuição e associação de carga horária";
+
+  } else if (hoje <= "2027-01-29") {
+    elemento.textContent =
+      "Atribuição de aulas: etapas complementares";
+
+  } else if (hoje < "2027-02-11") {
+    elemento.textContent =
+      mensagensPreparacao[indicePreparacao];
+
+  } else {
+    elemento.textContent =
+      "Ano letivo de 2027 iniciado";
+  }
+}
+
+/* =====================================================
+   6. CLASSIFICAÇÃO DAS ETAPAS DO CRONOGRAMA
+   ===================================================== */
+
+function obterSituacao(item, hoje) {
+  if (!item.inicio || !item.fim) {
+    return {
+      texto: "Data a confirmar",
+      classe: ""
+    };
+  }
+
+  if (hoje > item.fim) {
+    return {
+      texto: "Período encerrado",
+      classe: "concluido"
+    };
+  }
+
+  if (hoje >= item.inicio && hoje <= item.fim) {
+    return {
+      texto: "Em andamento",
+      classe: "em-andamento"
+    };
+  }
+
+  return {
+    texto: "Aguardando",
+    classe: ""
+  };
+}
+
+/* =====================================================
+   7. CONSTRUÇÃO DO CRONOGRAMA NA PÁGINA
+   ===================================================== */
+
+function atualizarCronograma() {
+  const hoje = dataBrasilia();
+  const lista = document.getElementById("listaAtribuicoes");
+
+  atualizarMensagemPrincipal(hoje);
+
+  if (!lista) return;
+
+  const fragmento = document.createDocumentFragment();
+
+  atribuicoes.forEach(item => {
+    const situacao = obterSituacao(item, hoje);
+
+    const card = document.createElement("div");
+
+    card.className =
+      "atribuicao-item" +
+      (situacao.classe ? " " + situacao.classe : "");
+
+    const data = document.createElement("div");
+    data.className = "atribuicao-data";
+    data.textContent = item.data;
+
+    const descricao = document.createElement("div");
+    descricao.className = "atribuicao-descricao";
+    descricao.textContent = item.descricao;
+
+    const local = document.createElement("div");
+    local.className = "atribuicao-descricao";
+    local.textContent = item.local;
+
+    const status = document.createElement("span");
+    status.className = "atribuicao-status";
+    status.textContent = situacao.texto;
+
+    card.append(data, descricao, local, status);
+    fragmento.appendChild(card);
+  });
+
+  lista.replaceChildren(fragmento);
+}
+
+/* =====================================================
+   8. ALTERNÂNCIA DAS MENSAGENS
+   De 30/01/2027 até 10/02/2027
+   ===================================================== */
+
+function alternarMensagensPreparacao() {
+  const hoje = dataBrasilia();
+
+  if (
+    hoje >= "2027-01-30" &&
+    hoje < "2027-02-11"
+  ) {
+    indicePreparacao =
+      (indicePreparacao + 1) % mensagensPreparacao.length;
+  }
+
+  atualizarMensagemPrincipal(hoje);
+}
+
+/* =====================================================
+   9. INSTALAÇÃO DO APLICATIVO PWA
+   ===================================================== */
+
+let deferredPrompt = null;
+
+const botaoInstalar = document.getElementById("install");
+
+if (botaoInstalar) {
+  window.addEventListener("beforeinstallprompt", evento => {
+    evento.preventDefault();
+
+    deferredPrompt = evento;
+    botaoInstalar.style.display = "block";
+  });
+
+  botaoInstalar.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+
+    const promptInstalacao = deferredPrompt;
+
+    deferredPrompt = null;
+    botaoInstalar.style.display = "none";
+
+    try {
+      await promptInstalacao.prompt();
+    } catch (erro) {
+      console.error("Erro na instalação do PWA:", erro);
+    }
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    botaoInstalar.style.display = "none";
+  });
+}
+
+/* =====================================================
+   10. REGISTRO DO SERVICE WORKER
+   ===================================================== */
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./sw.js")
+      .then(() => {
+        console.log("Service Worker EECC registrado.");
+      })
+      .catch(erro => {
+        console.error(
+          "Erro ao registrar Service Worker:",
+          erro
+        );
+      });
+  });
+}
+
+/* =====================================================
+   11. INICIALIZAÇÃO DO SISTEMA
+   ===================================================== */
+
+// Atualiza imediatamente a contagem regressiva.
+atualizarContagem();
+
+// Atualiza imediatamente o cronograma.
+atualizarCronograma();
+
+// Contador: atualização a cada segundo.
+// Não cria temporizador após a data de início.
+if (Date.now() < inicioAulas) {
+  intervaloContagem = setInterval(
+    atualizarContagem,
+    1000
+  );
+}
+
+// Cronograma: atualização a cada minuto.
+setInterval(
+  atualizarCronograma,
+  60000
+);
+
+// Mensagens: alternância a cada quatro segundos.
+setInterval(
+  alternarMensagensPreparacao,
+  4000
+);
+
+</script>
+</body>
+</html>
