@@ -538,7 +538,7 @@
     function atualizarMensagemPrincipal(hoje = dataBrasilia()) {
       const elemento = document.getElementById("status");
       if (!elemento) return;
-      if (hoje <= "2027-01-21") elemento.textContent = "Fase de atribuição e associação de carga horária";
+      if (hoje <= "2027-01-21") elemento.textContent = "Fase de atribuição de aulas";
       else if (hoje <= "2027-01-29") elemento.textContent = "Atribuição de aulas: etapas complementares";
       else if (hoje < "2027-02-11") elemento.textContent = mensagensPreparacao[indicePreparacao];
       else elemento.textContent = "Ano letivo de 2027 iniciado";
